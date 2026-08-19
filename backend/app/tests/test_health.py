@@ -1,13 +1,15 @@
 """
-Phase 1 tests: prove the API responds and the health endpoint reports
-a real (not faked) database status.
+Phase 1 tests: prove the API responds and /health reports a real
+(not faked) MongoDB status.
 
-Note: test_health_reports_ok_regardless_of_db intentionally does NOT
-assert database == "connected", because these tests must pass whether
-or not the developer has PostgreSQL running yet. The dedicated
-database connectivity test below is what you run *after* creating the
-local database (see README "Database connection test").
+test_health_reports_ok_regardless_of_db intentionally does NOT assert
+database == "connected", because these tests must pass whether or not
+MongoDB is running yet. test_database_connection is the real
+connectivity check — it skips (rather than fails) if MongoDB isn't up,
+so Phase 1 setup can be verified incrementally: backend first,
+database second.
 """
+import pytest
 from fastapi.testclient import TestClient
 
 from app.database import database_is_reachable
@@ -32,16 +34,10 @@ def test_health_reports_ok_regardless_of_db():
 
 
 def test_database_connection():
-    """
-    Real connectivity check. Skips (rather than fails) if PostgreSQL
-    isn't running locally yet, so Phase 1 setup can be verified
-    incrementally: backend first, database second.
-    """
-    import pytest
-
+    """Real MongoDB connectivity check via the admin 'ping' command."""
     if not database_is_reachable():
         pytest.skip(
-            "PostgreSQL not reachable — create the local database first "
-            "(see README), then re-run this test."
+            "MongoDB not reachable — start MongoDB locally (see README), "
+            "then re-run this test."
         )
     assert database_is_reachable() is True

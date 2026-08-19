@@ -1,42 +1,39 @@
 """
-Database engine/session setup (SQLAlchemy) for a locally-installed
-PostgreSQL instance.
+MongoDB connection setup (PyMongo).
 
-No table creation happens here — that's Phase 2 (Database), where we
-add real models and a migration/creation step. This module's only job
-right now is proving a real, working connection.
+No collections are created here — that happens naturally in Phase 2
+onward as documents get inserted (MongoDB creates collections
+lazily), or explicitly via database/scripts/ if we want indexes set
+up ahead of time. This module's only job right now is a real,
+verifiable connection.
 """
-from collections.abc import Generator
-
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from pymongo import MongoClient
+from pymongo.database import Database
+from pymongo.errors import PyMongoError
 
 from app.config import get_settings
 
 settings = get_settings()
 
-engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+# serverSelectionTimeoutMS keeps failed connections from hanging the
+# request for MongoDB's default 30s — we want a fast, clear failure.
+client: MongoClient = MongoClient(
+    settings.MONGODB_URI,
+    serverSelectionTimeoutMS=3000,
+)
+
+db: Database = client[settings.MONGODB_DATABASE]
 
 
-class Base(DeclarativeBase):
-    pass
-
-
-def get_db() -> Generator[Session, None, None]:
-    """FastAPI dependency that yields a DB session and always closes it."""
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+def get_db() -> Database:
+    """FastAPI dependency that returns the shared database handle."""
+    return db
 
 
 def database_is_reachable() -> bool:
-    """Used by /health and /health/db to report real DB connectivity."""
+    """Used by /health to report real MongoDB connectivity."""
     try:
-        with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
+        client.admin.command("ping")
         return True
-    except Exception:
+    except PyMongoError:
         return False

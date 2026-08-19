@@ -17,19 +17,18 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
 
-    # Database — local PostgreSQL (installed directly on the machine, no Docker)
-    DATABASE_URL: str = "postgresql+psycopg2://careerlens:careerlens@localhost:5432/careerlens"
+    # MongoDB — local install by default; swap MONGODB_URI for an
+    # Atlas connection string (mongodb+srv://...) with no code changes.
+    MONGODB_URI: str = "mongodb://localhost:27017"
+    MONGODB_DATABASE: str = "career_lens"
 
-    # Auth (config shape reserved for when the profile/auth phase adds it)
+    # Auth (config shape reserved for the profile/auth phase)
     SECRET_KEY: str = "change-me-in-env"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     # CORS — Next.js dev server
-    ALLOWED_ORIGINS: list[str] = [
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ]
+    FRONTEND_URL: str = "http://localhost:3000"
 
 
 @lru_cache

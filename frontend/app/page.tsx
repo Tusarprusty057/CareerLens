@@ -35,8 +35,12 @@ export default function Home() {
     <main className="min-h-screen flex flex-col items-center justify-center gap-6 px-6 text-center">
       <div>
         <h1 className="text-4xl font-bold tracking-tight">CareerLens</h1>
-        <p className="mt-2 text-slate-600">
-          See your career. Build your path. Find your future.
+        <p className="mt-2 text-slate-600 leading-relaxed">
+          See your career.
+          <br />
+          Build your path.
+          <br />
+          Find your future.
         </p>
       </div>
 
