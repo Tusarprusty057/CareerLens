@@ -1,9 +1,10 @@
 """
-Database engine/session setup (SQLAlchemy).
+Database engine/session setup (SQLAlchemy) for a locally-installed
+PostgreSQL instance.
 
-This module intentionally does NOT create tables — table creation is
-handled by Alembic migrations (added in Phase 1: Foundation / Data),
-so the schema stays versioned instead of implicitly generated.
+No table creation happens here — that's Phase 2 (Database), where we
+add real models and a migration/creation step. This module's only job
+right now is proving a real, working connection.
 """
 from collections.abc import Generator
 
@@ -32,7 +33,7 @@ def get_db() -> Generator[Session, None, None]:
 
 
 def database_is_reachable() -> bool:
-    """Used by the /health endpoint to report real DB connectivity."""
+    """Used by /health and /health/db to report real DB connectivity."""
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
