@@ -1,17 +1,14 @@
 """
 CareerLens backend entrypoint.
 
-Phase 1 scope ONLY: app wiring, CORS, and a /health endpoint that
-proves the backend runs and can reach MongoDB. No feature routers
-(student, careers, skills, roadmap, jobs, focus, progress) are wired
-in yet — those are added in later phases, mounted under
-app/routers/.
+FastAPI app wiring, CORS, health check, and feature routers.
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.database import database_is_reachable
+from app.routers.student import router as student_router
 
 settings = get_settings()
 
@@ -29,15 +26,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Feature routers
+app.include_router(student_router)
+
 
 @app.get("/health")
 def health() -> dict:
     """
-    Liveness + MongoDB connectivity check, in one call.
-
-    This is what the frontend polls to show "Backend: Connected /
-    Database: Connected" on the home page, and what you curl manually
-    to confirm MongoDB is reachable.
+    Liveness + MongoDB connectivity check.
     """
     return {
         "status": "ok",
@@ -48,4 +44,6 @@ def health() -> dict:
 
 @app.get("/")
 def root() -> dict:
-    return {"message": f"{settings.APP_NAME} API — see /docs for available endpoints."}
+    return {
+        "message": f"{settings.APP_NAME} API — see /docs for available endpoints."
+    }
