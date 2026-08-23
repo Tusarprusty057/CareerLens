@@ -18,7 +18,7 @@ settings = get_settings()
 # serverSelectionTimeoutMS keeps failed connections from hanging the
 # request for MongoDB's default 30s — we want a fast, clear failure.
 client: MongoClient = MongoClient(
-    settings.MONGODB_URI,
+    settings.MONGODB_URI or 'mongodb://localhost:27017',
     serverSelectionTimeoutMS=3000,
 )
 

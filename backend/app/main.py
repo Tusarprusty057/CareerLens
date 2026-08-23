@@ -1,49 +1,36 @@
-"""
-CareerLens backend entrypoint.
+'''CareerLens application entrypoint for Phase 1.'''
+from pathlib import Path
 
-FastAPI app wiring, CORS, health check, and feature routers.
-"""
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from app.config import get_settings
 from app.database import database_is_reachable
-from app.routers.student import router as student_router
 
 settings = get_settings()
+APP_DIRECTORY = Path(__file__).resolve().parent
+templates = Jinja2Templates(directory=str(APP_DIRECTORY / 'templates'))
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Student Career Intelligence & Job Market Analytics Web App",
-    version="0.1.0",
+    description='Student Career Guidance, Job Search, and Job Market Analytics',
+    version='0.1.0',
 )
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# Feature routers
-app.include_router(student_router)
+app.mount('/static', StaticFiles(directory=str(APP_DIRECTORY / 'static')), name='static')
 
 
-@app.get("/health")
-def health() -> dict:
-    """
-    Liveness + MongoDB connectivity check.
-    """
+@app.get('/', include_in_schema=False)
+def home(request: Request):
+    '''Render the Phase 1 CareerLens landing page.'''
+    return templates.TemplateResponse(request, 'home.html', {'app_name': settings.APP_NAME})
+
+
+@app.get('/health')
+def health() -> dict[str, str]:
+    '''Liveness endpoint with a real MongoDB connectivity check.'''
     return {
-        "status": "ok",
-        "service": settings.APP_NAME,
-        "database": "connected" if database_is_reachable() else "disconnected",
-    }
-
-
-@app.get("/")
-def root() -> dict:
-    return {
-        "message": f"{settings.APP_NAME} API — see /docs for available endpoints."
+        'status': 'ok',
+        'message': 'CareerLens backend is running',
+        'database': 'connected' if database_is_reachable() else 'disconnected',
     }

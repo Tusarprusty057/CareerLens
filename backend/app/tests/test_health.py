@@ -1,14 +1,4 @@
-"""
-Phase 1 tests: prove the API responds and /health reports a real
-(not faked) MongoDB status.
-
-test_health_reports_ok_regardless_of_db intentionally does NOT assert
-database == "connected", because these tests must pass whether or not
-MongoDB is running yet. test_database_connection is the real
-connectivity check — it skips (rather than fails) if MongoDB isn't up,
-so Phase 1 setup can be verified incrementally: backend first,
-database second.
-"""
+'''Tests for the Phase 1 landing page and health endpoint.'''
 import pytest
 from fastapi.testclient import TestClient
 
@@ -18,26 +8,22 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_root_returns_welcome_message():
-    response = client.get("/")
+def test_root_renders_homepage():
+    response = client.get('/')
     assert response.status_code == 200
-    assert "CareerLens" in response.json()["message"]
+    assert 'See your career.' in response.text
 
 
-def test_health_reports_ok_regardless_of_db():
-    response = client.get("/health")
+def test_health_reports_real_database_status():
+    response = client.get('/health')
     assert response.status_code == 200
-    body = response.json()
-    assert body["status"] == "ok"
-    assert body["service"] == "CareerLens"
-    assert body["database"] in ("connected", "disconnected")
+    assert response.json()['status'] == 'ok'
+    assert response.json()['message'] == 'CareerLens backend is running'
+    assert response.json()['database'] in ('connected', 'disconnected')
 
 
 def test_database_connection():
-    """Real MongoDB connectivity check via the admin 'ping' command."""
+    '''MongoDB is optional in automated tests but is never faked.'''
     if not database_is_reachable():
-        pytest.skip(
-            "MongoDB not reachable — start MongoDB locally (see README), "
-            "then re-run this test."
-        )
+        pytest.skip('MongoDB is not reachable; start it and rerun this test.')
     assert database_is_reachable() is True
