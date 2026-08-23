@@ -1,41 +1,16 @@
-# Phase 1 — Local Project Setup
+# Phase 1: Project Setup
 
-## Scope
+Phase 1 uses one FastAPI application to serve the homepage and API. Jinja2 templates and static assets are served from `backend/app`; MongoDB is accessed through PyMongo using the `career_lens` database.
 
-A working local web application: FastAPI backend + Next.js frontend
-+ MongoDB, with nothing else. No Docker, no Android, no ML, no
-feature logic (profile, careers, recommendations, roadmap, focus,
-etc.) yet.
+## Included
 
-```
-      Next.js  ──────►  FastAPI  ──────►  MongoDB
-    (frontend/)         (backend/)     (career_lens db)
-```
+- Jinja2 homepage at `/`
+- Static assets at `/static`
+- MongoDB-aware health endpoint at `/health`
 
-## Why MongoDB here (vs. the earlier PostgreSQL version)
+## Not included
 
-This version of the spec deliberately uses MongoDB + PyMongo instead
-of PostgreSQL + SQLAlchemy. Documents like a student profile (skills,
-interests, preferences all nested under one student) map naturally
-onto MongoDB's document model without needing five separate join
-tables. Collections aren't created explicitly in this phase — MongoDB
-creates a collection the first time a document is inserted into it,
-which happens starting in Phase 3 (Data Pipeline) and Phase 5
-(Student Profile).
+- Separate React or Next.js frontend
+- Profiles, careers, jobs, roadmaps, focus, analytics, or ML features
 
-## What exists after this phase
-
-- `backend/` — FastAPI app with one real endpoint, `GET /health`,
-  which checks live connectivity to MongoDB via the `ping` admin
-  command.
-- `frontend/` — Next.js app with one page that calls `/health` and
-  displays live Backend/Database connection state.
-- `backend/app/{models,schemas,routers,services,repositories,utils}`
-  — empty package skeleton, ready for Phase 2 onward.
-- `frontend/{app,components,hooks,lib,types,public}` — empty
-  structure with one working example of each relevant piece.
-
-## What does NOT exist yet (by design)
-
-No auth, no student profile, no career/job/skill documents, no ML,
-no Docker, no deployment. Those come in Phases 2–11 per the spec.
+Install dependencies from `backend/requirements.txt`, configure `backend/.env`, start MongoDB, and run `uvicorn app.main:app --reload` from `backend`.
