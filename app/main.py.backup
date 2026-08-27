@@ -1,0 +1,31 @@
+"""
+CareerLens backend entrypoint.
+
+FastAPI app wiring: static files, templated routes, and feature
+routers. The frontend is plain HTML/CSS/JS rendered server-side via
+Jinja2 — there's no separate frontend origin, so no CORS middleware
+is needed here.
+"""
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+from app.config import get_settings
+from app.routers.home import router as home_router
+from app.routers.student import router as student_router
+
+settings = get_settings()
+
+BASE_DIR = Path(__file__).resolve().parent
+
+app = FastAPI(
+    title=settings.APP_NAME,
+    description="Student Career Guidance, Job Search & Job Market Analytics",
+    version="0.1.0",
+)
+
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+
+app.include_router(home_router)
+app.include_router(student_router)

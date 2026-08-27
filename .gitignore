@@ -10,20 +10,20 @@ venv/
 .env
 .env.local
 *.env
-
-# Node
-node_modules/
-.next/
-out/
-dist/
+!.env.example
 
 # Data
 data/raw/*
 data/processed/*
-data/external/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-!data/external/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Models (Phase 10, scikit-learn)
+*.pkl
+*.joblib
 
 # OS
 .DS_Store
@@ -31,8 +31,3 @@ Thumbs.db
 
 # Logs
 *.log
-
-# ML
-*.pkl
-*.joblib
-ml/models/*.bin

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}CareerLens — See your career. Build your path.{% endblock %}
+
+{% block body %}
+<main class="hero">
+  <svg class="hero-lens" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="140" class="lens-ring lens-ring--outer" />
+    <circle cx="200" cy="200" r="105" class="lens-ring lens-ring--mid" />
+    <circle cx="200" cy="200" r="70" class="lens-ring lens-ring--inner" />
+    <circle cx="200" cy="200" r="3" class="lens-pupil" />
+    <g class="lens-ticks">
+      <line x1="200" y1="50" x2="200" y2="30" />
+      <line x1="275" y1="70" x2="285" y2="53" />
+      <line x1="330" y1="125" x2="347" y2="115" />
+      <line x1="350" y1="200" x2="370" y2="200" />
+      <line x1="330" y1="275" x2="347" y2="285" />
+      <line x1="275" y1="330" x2="285" y2="347" />
+      <line x1="200" y1="350" x2="200" y2="370" />
+      <line x1="125" y1="330" x2="115" y2="347" />
+      <line x1="70" y1="275" x2="53" y2="285" />
+      <line x1="50" y1="200" x2="30" y2="200" />
+      <line x1="70" y1="125" x2="53" y2="115" />
+      <line x1="125" y1="70" x2="115" y2="53" />
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <p class="eyebrow">Student career guidance</p>
+
+    <h1 class="brand">{{ app_name }}</h1>
+
+    <p class="tagline">
+      <span>See your career.</span>
+      <span>Build your path.</span>
+      <span>Find your future.</span>
+    </p>
+
+    <p class="lede">
+      CareerLens turns real job-market data into a clear, personal view of
+      where you stand — the skills employers want, how you measure up, and
+      exactly what to learn next.
+    </p>
+
+    <a class="cta" href="/docs">Get Started</a>
+
+    <ol class="waypoints">
+      <li><span class="waypoint-dot"></span>Explore career paths</li>
+      <li><span class="waypoint-dot"></span>Read the job market</li>
+      <li><span class="waypoint-dot"></span>Close your skill gaps</li>
+      <li><span class="waypoint-dot"></span>Follow your roadmap</li>
+      <li><span class="waypoint-dot"></span>Apply with confidence</li>
+    </ol>
+  </div>
+
+  <section class="status-panel" aria-label="Live system status">
+    <p class="status-panel__heading">Live status <span class="status-panel__phase">· Phase 1 · Foundation</span></p>
+    <div class="status-row">
+      <span class="status-dot" id="backend-dot" data-state="checking"></span>
+      <span class="status-label">Backend</span>
+      <span class="status-value" id="backend-value">Checking&hellip;</span>
+    </div>
+    <div class="status-row">
+      <span class="status-dot" id="database-dot" data-state="checking"></span>
+      <span class="status-label">Database</span>
+      <span class="status-value" id="database-value">Checking&hellip;</span>
+    </div>
+  </section>
+
+  <footer class="hero-footer">
+    <p>CareerLens — built one phase at a time.</p>
+  </footer>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/main.js"></script>
+{% endblock %}

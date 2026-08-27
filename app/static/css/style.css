@@ -1,0 +1,346 @@
+/* ==========================================================================
+   CareerLens — design tokens
+   A lens/instrument palette: deep chart-ink, brass fittings, muted
+   sage (online) and rust (offline) for the status readout.
+   ========================================================================== */
+:root {
+  --color-bg: #12203a;
+  --color-bg-panel: #1b2e4f;
+  --color-parchment: #ede6d6;
+  --color-parchment-dim: #c9c0ac;
+  --color-brass: #c79a3d;
+  --color-brass-bright: #ddb65b;
+  --color-sage: #4f8f7b;
+  --color-rust: #b15a3d;
+  --color-slate: #96a3b8;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-parchment);
+  background: radial-gradient(ellipse 120% 60% at 50% -10%, #1b2e4f 0%, #12203a 55%, #0c1626 100%);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1,
+p,
+ol {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Hero layout
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.25rem;
+  overflow: hidden;
+  padding: 4rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+/* Decorative lens / aperture motif — purely ambient, never the content itself */
+.hero-lens {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, 150vw);
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lens-ring {
+  fill: none;
+  stroke: var(--color-brass);
+}
+
+.lens-ring--outer {
+  stroke-width: 1;
+  stroke-opacity: 0.12;
+}
+
+.lens-ring--mid {
+  stroke-width: 1;
+  stroke-opacity: 0.2;
+}
+
+.lens-ring--inner {
+  stroke-width: 1.5;
+  stroke-opacity: 0.32;
+}
+
+.lens-pupil {
+  fill: var(--color-brass);
+  opacity: 0.55;
+}
+
+.lens-ticks line {
+  stroke: var(--color-brass);
+  stroke-width: 1.5;
+  stroke-opacity: 0.22;
+}
+
+/* ==========================================================================
+   Hero content
+   ========================================================================== */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin-bottom: 1rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 5vw + 1.5rem, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-parchment);
+}
+
+.tagline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 1.15rem;
+  color: var(--color-parchment-dim);
+  margin: 1.25rem 0 1rem;
+}
+
+.lede {
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-slate);
+  margin-bottom: 1.75rem;
+}
+
+.cta {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-bg);
+  background: var(--color-brass);
+  padding: 0.85rem 2.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(199, 154, 61, 0.2);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  margin-bottom: 2.5rem;
+}
+
+.cta:hover {
+  background: var(--color-brass-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(199, 154, 61, 0.28);
+}
+
+/* ==========================================================================
+   Waypoints — a real sequence (the product's actual user journey),
+   styled as trail markers rather than decorative numbering.
+   ========================================================================== */
+.waypoints {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.5rem;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--color-slate);
+}
+
+.waypoints li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.waypoint-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brass);
+  box-shadow: 0 0 0 3px rgba(199, 154, 61, 0.15);
+  margin-right: 0.55rem;
+}
+
+/* ==========================================================================
+   Status panel — an instrument readout for the one thing Phase 1
+   actually needs to prove: the backend and database are alive.
+   ========================================================================== */
+.status-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 320px;
+  background: var(--color-bg-panel);
+  border: 1px solid rgba(199, 154, 61, 0.25);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  font-family: var(--font-mono);
+}
+
+.status-panel__heading {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  margin-bottom: 0.75rem;
+}
+
+.status-panel__phase {
+  color: var(--color-slate);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(237, 230, 214, 0.08);
+}
+
+.status-row:first-of-type {
+  border-top: none;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--color-slate);
+}
+
+.status-dot[data-state="checking"] {
+  animation: status-pulse 1.6s ease-in-out infinite;
+}
+
+.status-dot[data-state="online"] {
+  background: var(--color-sage);
+}
+
+.status-dot[data-state="offline"] {
+  background: var(--color-rust);
+}
+
+.status-label {
+  color: var(--color-parchment-dim);
+  font-weight: 500;
+}
+
+.status-value {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--color-slate);
+}
+
+.status-value[data-state="online"] {
+  color: var(--color-sage);
+}
+
+.status-value[data-state="offline"] {
+  color: var(--color-rust);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none !important;
+  }
+  .cta {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.hero-footer {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  color: var(--color-slate);
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+@media (max-width: 480px) {
+  .hero {
+    padding: 3rem 1.25rem 2rem;
+    gap: 1.75rem;
+  }
+
+  .lede {
+    max-width: 32ch;
+  }
+
+  .status-panel {
+    max-width: 100%;
+  }
+}
